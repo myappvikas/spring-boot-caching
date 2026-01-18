@@ -15,7 +15,7 @@ public class CustomerManagementAppApplication implements CommandLineRunner {
 	@Autowired
 	private CustomerService customerService;
 
-	public static void main(String[] args) {
+	static void main(String[] args) {
 		SpringApplication.run(CustomerManagementAppApplication.class, args);
 	}
 
@@ -25,9 +25,7 @@ public class CustomerManagementAppApplication implements CommandLineRunner {
 		Customer customer = new Customer();
 		customer.setName("vikas");
 		customer.setAddress("mumbai");
-
 		Customer savedcustomer = customerService.saveCustomer(customer);
-		System.out.println(customer);
-
+		System.out.println(savedcustomer);
 	}
 }

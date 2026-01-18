@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: customer-management-app
+
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=500,expireAfterAccess=10m
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: caches

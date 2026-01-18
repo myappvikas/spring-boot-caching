@@ -9,25 +9,25 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Optional;
 
 @RestController
-@RequestMapping("/myapp")
+@RequestMapping("/myapp/customers")
 public class CustomerServiceController {
 
-    @Autowired
-    private CustomerService customerService;
+    private final CustomerService customerService;
 
-    @PostMapping("/save")
-    public ResponseEntity<Customer> createCustomer(@RequestBody Customer customer){
-        Customer savedCustomer = customerService.saveCustomer(customer);
-        return new ResponseEntity<>(savedCustomer, HttpStatus.CREATED);
+    public CustomerServiceController(@Autowired CustomerService customerService) {
+        this.customerService = customerService;
     }
 
-    @GetMapping("/customer/{customerId}")
-    public ResponseEntity<Customer> getCustomer(@PathVariable int customerId){
-        Optional<Customer> customer = customerService.getCustomerById(customerId);
-        Customer customerInfo = null;
-        if(customer.isPresent()){
-            customerInfo = customer.get();
-        }
-        return new ResponseEntity<>(customerInfo,HttpStatus.OK);
+    @PostMapping("/")
+    public ResponseEntity<?> createCustomer(@RequestBody Customer customer){
+        return new ResponseEntity<>(customerService.saveCustomer(customer),
+                HttpStatus.CREATED);
+    }
+
+    @GetMapping("/{customerId}")
+    public ResponseEntity<?> getCustomer(@PathVariable int customerId) {
+        return customerService.getCustomerById(customerId)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 }
